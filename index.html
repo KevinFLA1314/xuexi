@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学信档案</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffffff;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  color:#333;
+}
+.hidden{display:none}
+
+/* 顶部 */
+.header{
+  background:#2fb07a;
+  color:#ffffff;
+  text-align:center;
+  padding:14px;
+  font-size:18px;
+  font-weight: bold;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* 表单 */
+.page{padding:16px}
+input,select{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border:1px solid #ddd;
+  border-radius:4px;
+  font-size:14px;
+  box-sizing: border-box;
+}
+.row{display:flex;gap:10px}
+.col{flex:1}
+button{
+  width:100%;
+  margin-top:24px;
+  padding:12px;
+  background:#0077d6;
+  border:none;
+  color:#fff;
+  font-size:16px;
+  border-radius:6px;
+}
+
+/* 学信卡片核心区 */
+.card{
+  background: linear-gradient(135deg,#2fb07a,#3ecf8e);
+  border-radius: 12px;
+  padding: 24px 18px;
+  color: #fff;
+  margin: 16px;
+}
+
+.card-top {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.photos {
+  display: flex;
+  gap: 10px;
+}
+
+.photo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.photo-item img {
+  width: 65px;
+  height: 87px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.2);
+}
+
+.photo-item span {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.card-info {
+  flex: 1;
+  padding-top: 4px;
+}
+
+.card-info h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* 增加间距 */
+.card-info .gender-birth {
+  margin: 10px 0;
+  font-size: 14px;
+  opacity: 0.95;
+  letter-spacing: 0.5px;
+}
+
+/* 学校名称部分 */
+.school-info {
+  margin-top: 15px;
+}
+.school-name {
+  font-size: 22px; /* 红框字体加大 */
+  font-weight:normal;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  background: #1e9d68; 
+  /* 2. 文字：纯白色 */
+  color: #ffffff;
+  /* 3. 形状：圆角矩形（胶囊状） */
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.major-details {
+  font-size: 15px;
+  opacity: 0.95;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 下方居中信息列表 */
+.info {
+  margin: 25px 16px;
+  padding: 0;
+}
+
+.info div {
+  display: flex;
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+.info div span:first-child {
+  color: #9ea1a4;
+  flex: 1.2;
+  text-align: right;
+  padding-right: 30px;
+}
+
+.info div span:last-child {
+  color: #333;
+  flex: 2;
+  text-align: left;
+  font-weight: 400;
+}
+
+/* 验证报告按钮（加粗） */
+.footer-btn {
+  margin: 20px 16px;
+  background: #2fb07a;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="formPage">
+  <div class="header">基本信息填写</div>
+  <div class="page">
+    <div class="row">
+      <div class="col"><label style="font-size:12px;">录取照片</label><input type="file" id="photo1" accept="image/*"></div>
+      <div class="col"><label style="font-size:12px;">学历照片</label><input type="file" id="photo2" accept="image/*"></div>
+    </div>
+    <div class="row">
+      <div class="col"><input id="name" placeholder="姓名"></div>
+      <div class="col"><input id="gender" placeholder="性别"></div>
+    </div>
+    <input id="birth" placeholder="出生日期 (如:2000年01月01日)">
+    <input id="nation" placeholder="民族">
+    <input id="idno" placeholder="证件号码">
+    <input id="school" placeholder="学校名称">
+    <input id="major" placeholder="专业名称">
+    <input id="type_full" placeholder="办学形式 (如:普通全日制)">
+    <input id="college" placeholder="分院">
+    <input id="sid" placeholder="学号">
+    <input id="years" placeholder="学制">
+    <input id="start" placeholder="入学日期">
+    <input id="end" placeholder="离校日期">
+    <button onclick="submitInfo()">预览档案</button>
+  </div>
+</div>
+
+<div id="resultPage" class="hidden">
+  <div class="header">学信档案</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="photos">
+        <div class="photo-item"><img id="r_p1"><span>录取照片</span></div>
+        <div class="photo-item"><img id="r_p2"><span>学历照片</span></div>
+      </div>
+      <div class="card-info">
+        <h2 id="r_name"></h2>
+        <p class="gender-birth" id="r_gender_birth"></p>
+      </div>
+    </div>
+
+    <div class="school-info">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div class="school-name" id="r_school"></div>
+        <span class="badge">本科</span>
+      </div>
+      <div class="major-details">
+        <span id="r_major"></span>
+        <span style="opacity: 0.6;">|</span>
+        <span id="r_type_full"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div><span>民族</span><span id="r_nation"></span></div>
+    <div><span>证件号码</span><span id="r_idno"></span></div>
+    <div><span>学制</span><span id="r_years"></span></div>
+    <div><span>学历类别</span><span>普通高等教育</span></div>
+    <div><span>分院</span><span id="r_college"></span></div>
+    <div><span>系所</span><span></span></div>
+    <div><span>班级</span><span></span></div>
+    <div><span>学号</span><span id="r_sid"></span></div>
+    <div><span>入学日期</span><span id="r_start"></span></div>
+    <div><span>学籍状态</span><span>在籍</span></div>
+    <div><span>离校日期</span><span id="r_end"></span></div>
+  </div>
+
+  <div class="footer-btn">查看验证报告</div>
+  </div>
+</div>
+
+<script>
+function readImg(input, target){
+  if(!input.files[0]) return;
+  const r = new FileReader();
+  r.onload = e => target.src = e.target.result;
+  r.readAsDataURL(input.files[0]);
+}
+
+function submitInfo(){
+  document.getElementById('formPage').classList.add("hidden");
+  document.getElementById('resultPage').classList.remove("hidden");
+
+  document.getElementById('r_name').innerText = document.getElementById('name').value;
+  
+  // 黑框逻辑：在此处增加了 &nbsp; 字符来拉开性别和日期的距离
+  document.getElementById('r_gender_birth').innerHTML = 
+    document.getElementById('gender').value + "&nbsp;&nbsp;&nbsp;&nbsp;" + document.getElementById('birth').value;
+
+  document.getElementById('r_school').innerText = document.getElementById('school').value;
+  document.getElementById('r_major').innerText = document.getElementById('major').value;
+document.getElementById('r_type_full').innerText = document.getElementById('type_full').value;
+  document.getElementById('r_nation').innerText = document.getElementById('nation').value;
+  document.getElementById('r_idno').innerText = document.getElementById('idno').value;
+  document.getElementById('r_years').innerText = document.getElementById('years').value + " 年";
+
+  document.getElementById('r_college').innerText = document.getElementById('college').value;
+  document.getElementById('r_sid').innerText = document.getElementById('sid').value;
+  document.getElementById('r_start').innerText = document.getElementById('start').value;
+  document.getElementById('r_end').innerText = document.getElementById('end').value;
+
+  readImg(document.getElementById('photo1'), document.getElementById('r_p1'));
+  readImg(document.getElementById('photo2'), document.getElementById('r_p2'));
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
